@@ -1,19 +1,57 @@
-# IoT Course Website (25MCAG302)
+# Internet of Things Course Website
 
-This is a static course website for 25MCAG302. It uses HTML, CSS, and JavaScript files stored directly in this repository.
+**Course:** 25MCAG302 — Internet of Things
 
-## Deploy
+**Programme:** Master of Computer Applications
 
-Upload the repository to GitHub, open **Settings > Pages**, and set the source to branch `main`, folder `/ (root)`.
+**Institution:** JAIN (Deemed-to-be University), School of Computer Science & Information Technology
 
-## Language behavior
+The website provides students with course information, learning resources and interactive practice activities for the Internet of Things course.
 
-The page links to `ta/index.html` and `ta/notes-mqtt.html` for Tamil content. Those Tamil pages are not currently included in the repository, so the Tamil links will not open until the corresponding files are added.
+## Website
 
-The site does not automatically convert English text to Tamil. There is no translation library or translation script in this repository. Automatic browser translation can translate the page when enabled in a browser, but it is separate from the website.
+**Live site:** https://manju16.github.io/MMTTP_IITRoopar/
+
+## What is included
+
+- **Course overview** explaining IoT architecture, sensing and actuation, communication protocols, cloud and edge integration, and security
+- **Five learning modules**, presented as a 15-week schedule
+- **Five course outcomes**, from understanding IoT fundamentals through evaluating real-world solutions
+- **Course note** covering the MQTT publish/subscribe model, topics and wildcards, QoS levels, and security basics
+- **Smart classroom simulation** for exploring connected devices and campus IoT scenarios
+- **Practice quiz** with 12 questions, Bloom's-level course-outcome reporting and earned achievement levels
+- **Assessment plan** covering internal assessments, quizzes, practical work, project defence and semester-end examination
+- **External references** to Arduino, Raspberry Pi, MQTT, ThingsBoard and Wokwi
+
+## Course structure
+
+| Area | Topics |
+|---|---|
+| IoT foundations | Evolution, characteristics, architectures, levels and deployment templates |
+| Devices | Sensors, actuators, Arduino, Raspberry Pi, digital and analog I/O |
+| Connectivity | Wi-Fi, BLE, Zigbee, RFID, NFC, LoRaWAN, cellular IoT, IP, MQTT, CoAP and HTTP |
+| Data and platforms | Data collection, cloud computing, edge and fog computing, dashboards and analytics |
+| Security and applications | Threats, privacy, secure updates, scalability, reliability, ethics and sector applications |
+
+## Repository pages
+
+- `index.html` — course overview, schedule, outcomes, resources, assessment and contact
+- `notes-mqtt.html` — MQTT concepts and security basics
+- `simulation.html` — interactive smart classroom IoT simulation
+- `quiz.html` — interactive course quiz
+- `style.css` — shared responsive styling
+- `questions.js` and `model.js` — quiz and simulation data or behaviour
 
 ## Contact
 
 **Professor Dr. S. K. Manju Bargavi**
 
-Email: b.manju@jainuniversity.ac.in
+School of Computer Science & Information Technology
+
+JAIN (Deemed-to-be University)
+
+Email: [b.manju@jainuniversity.ac.in](mailto:b.manju@jainuniversity.ac.in)
+
+## Technology
+
+This is a static HTML, CSS and JavaScript website with no server-side application or database. It can be hosted with GitHub Pages or another static web host.
