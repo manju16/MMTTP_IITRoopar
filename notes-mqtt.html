@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How MQTT works | 25MCAG302</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p>Module 3 · CO3</p><h1>How MQTT works</h1></div></header>
+<nav aria-label="Main"><div><a href="index.html">Course home</a><a href="simulation.html">Simulation</a><a href="ta/notes-mqtt.html" lang="ta">தமிழ்</a></div></nav>
+<main>
+<section><h2>The idea</h2>
+<p>MQTT is a lightweight messaging protocol for devices. A device does not send data straight to another device. It <b>publishes</b> a message to a server called the <b>broker</b>, and the broker passes it to every client that has <b>subscribed</b> to that subject.</p></section>
+<section><h2>Topics</h2>
+<p>Each message carries a topic, written as levels separated by a slash:</p>
+<p class="panel"><code>campus/blockB/room204/temperature</code></p>
+<p>A subscriber can use wildcards. <code>+</code> stands for one level, so <code>campus/blockB/+/temperature</code> receives the temperature of every room in Block B. <code>#</code> stands for all remaining levels and must come last.</p></section>
+<section><h2>Quality of Service (QoS)</h2>
+<div class="scroll"><table>
+<tr><th>Level</th><th>Promise</th><th>Suitable for</th></tr>
+<tr><td>QoS 0</td><td>At most once: a message may be lost</td><td>Frequent readings, where the next one arrives soon</td></tr>
+<tr><td>QoS 1</td><td>At least once: a message may arrive twice</td><td>Alerts that must not be missed</td></tr>
+<tr><td>QoS 2</td><td>Exactly once: more packets are exchanged</td><td>Commands or billing, where a repeat causes harm</td></tr>
+</table></div></section>
+<section><h2>Security basics</h2>
+<p>Encrypt the connection with TLS, give each device its own credentials, and let each device publish only to its own topics.</p></section>
+<section><h2>Check yourself</h2>
+<ol><li>Which wildcard would you use to receive every message from Block B?</li><li>A fan receives the same "ON" command twice. Does it matter? What about a "dispense one dose" command?</li></ol></section>
+</main>
+<footer><div>25MCAG302 Internet of Things</div></footer>
+</body>
+</html>

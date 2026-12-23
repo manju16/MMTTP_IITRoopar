@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart classroom simulation | 25MCAG302</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p>CO2, CO3 and CO4</p><h1>Smart classroom simulation</h1><p>Temperature sensor → MQTT broker → fan controller</p></div></header>
+<nav aria-label="Main"><div><a href="index.html">Course home</a><a href="notes-mqtt.html">MQTT note</a><a href="quiz.html">Quiz</a></div></nav>
+<main>
+<p><b>Learning goal:</b> explain how a switching gap protects an actuator, and how the QoS level trades network traffic for reliable delivery.</p>
+<section class="controls">
+<label>Fan switches on at <b id="tOut"></b><input id="threshold" type="range" min="28" max="32" step="0.5" value="30"></label>
+<label>Switching gap <b id="gOut"></b><input id="gap" type="range" min="0" max="3" step="0.5" value="0"></label>
+<label>Packet loss <b id="lOut"></b><input id="loss" type="range" min="0" max="60" step="5" value="20"></label>
+<label>MQTT QoS level<select id="qos"><option value="0">QoS 0: at most once</option><option value="1">QoS 1: at least once</option><option value="2">QoS 2: exactly once</option></select></label>
+</section>
+<p><button id="run">Start</button> <button id="reset" class="alt">Reset</button></p>
+<canvas id="chart" width="900" height="300" role="img" aria-label="Room temperature over time, with the fan-on periods shaded"></canvas>
+<div class="stats">
+<div>Readings<b id="sReadings">0</b></div><div>Lost readings<b id="sLost">0</b></div><div>Repeat copies<b id="sDup">0</b></div><div>Packets per reading<b id="sPackets">0</b></div><div>Fan switches<b id="sSwitch">0</b></div><div>Fan<b id="sFan">Off</b></div>
+</div>
+<section class="panel">
+<h2>Try this</h2>
+<ol>
+<li>Keep the gap at 0 °C and run 200 readings. Note the number of fan switches.</li>
+<li>Reset, set the gap to 2 °C and run 200 readings again. Why does the count fall?</li>
+<li>Set packet loss to 40%. Compare QoS 0, 1 and 2. Which loses readings? Which sends repeats? Which uses the most packets?</li>
+<li>Choose settings for a classroom fan and for a hospital alarm. Defend each choice in two sentences.</li>
+</ol>
+<p>This is a simplified model. Real MQTT runs over TCP, which already resends lost packets, so losses there mostly come from dropped connections.</p>
+</section>
+</main>
+<footer><div>25MCAG302 Internet of Things</div></footer>
+<script src="model.js"></script>
+<script>
+const $ = id => document.getElementById(id), ctx = $('chart').getContext('2d');
+let s, timer = null;
+function fresh() { s = { temp: 28, on: false, n: 0, lost: 0, dup: 0, packets: 0, sw: 0, hist: [] }; }
+function labels() { $('tOut').textContent = $('threshold').value + ' °C'; $('gOut').textContent = $('gap').value + ' °C'; $('lOut').textContent = $('loss').value + '%'; }
+function step() {
+  s.temp = Model.room(s.temp, s.on);
+  const reading = s.temp + (Math.random() - 0.5) * 0.8;
+  const r = Model.send(+$('qos').value, $('loss').value / 100, Math.random);
+  s.n++; s.packets += r.packets;
+  if (r.lost) s.lost++; else {
+    s.dup += r.copies - 1;
+    const next = Model.fan(s.on, reading, +$('threshold').value, +$('gap').value);
+    if (next !== s.on) { s.on = next; s.sw++; }
+  }
+  s.hist.push([reading, s.on]); if (s.hist.length > 200) s.hist.shift();
+  draw();
+  if (s.n % 200 === 0) stop();
+}
+function draw() {
+  const W = 900, H = 300, L = 50, B = 270, T = 15, y = v => B - (v - 25) / 10 * (B - T), x = i => L + i * (W - L - 10) / 200;
+  ctx.clearRect(0, 0, W, H); ctx.font = '14px system-ui';
+  s.hist.forEach((h, i) => { if (h[1]) { ctx.fillStyle = '#cfe8df'; ctx.fillRect(x(i), T, x(1) - x(0) + 0.5, B - T); } });
+  for (let v = 25; v <= 35; v += 2) { ctx.strokeStyle = '#d5dfd9'; ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(W - 10, y(v)); ctx.stroke(); ctx.fillStyle = '#51665f'; ctx.fillText(v + ' °C', 6, y(v) + 5); }
+  ctx.strokeStyle = '#a8470f'; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(L, y(+$('threshold').value)); ctx.lineTo(W - 10, y(+$('threshold').value)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = '#0b6b57'; ctx.lineWidth = 2; ctx.beginPath(); s.hist.forEach((h, i) => i ? ctx.lineTo(x(i), y(h[0])) : ctx.moveTo(x(i), y(h[0]))); ctx.stroke(); ctx.lineWidth = 1;
+  ctx.fillStyle = '#51665f'; ctx.fillText('Last 200 readings. Shaded: fan on. Dashed: switch-on level.', L, 292);
+  $('sReadings').textContent = s.n; $('sLost').textContent = s.lost; $('sDup').textContent = s.dup;
+  $('sPackets').textContent = s.n ? (s.packets / s.n).toFixed(1) : 0; $('sSwitch').textContent = s.sw; $('sFan').textContent = s.on ? 'On' : 'Off';
+}
+function stop() { clearInterval(timer); timer = null; $('run').textContent = 'Start'; }
+$('run').onclick = () => { if (timer) stop(); else { timer = setInterval(step, 50); $('run').textContent = 'Pause'; } };
+$('reset').onclick = () => { stop(); fresh(); draw(); };
+['threshold', 'gap', 'loss'].forEach(id => $(id).oninput = () => { labels(); draw(); });
+fresh(); labels(); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IoT practice quiz | 25MCAG302</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p>All course outcomes</p><h1>Build your smart campus</h1><p>12 questions. Score 10 points for each correct answer and unlock a level at 40, 80 and 110.</p></div></header>
+<nav aria-label="Main"><div><a href="index.html">Course home</a><a href="simulation.html">Simulation</a></div></nav>
+<main>
+<form id="quiz"></form>
+<p><button id="check">Check answers</button> <button id="again" class="alt">Try again</button></p>
+<div id="result" class="panel" role="status" hidden></div>
+</main>
+<footer><div>Your answers stay on this page. Nothing is recorded.</div></footer>
+<script src="questions.js"></script>
+<script>
+const form = document.getElementById('quiz'), out = document.getElementById('result');
+function build() {
+  form.innerHTML = ''; out.hidden = true;
+  QUESTIONS.forEach((q, i) => {
+    const f = document.createElement('fieldset'), l = document.createElement('legend');
+    l.textContent = `${i + 1}. ${q.q} (${q.co})`; f.append(l);
+    q.o.forEach((t, j) => { const b = document.createElement('label'), r = document.createElement('input'); r.type = 'radio'; r.name = 'q' + i; r.value = j; b.append(r, ' ' + t); f.append(b); });
+    const p = document.createElement('p'); p.id = 'f' + i; f.append(p); form.append(f);
+  });
+}
+document.getElementById('check').onclick = () => {
+  let score = 0; const by = {};
+  QUESTIONS.forEach((q, i) => {
+    const c = form.querySelector(`input[name=q${i}]:checked`), ok = c && +c.value === q.a, p = document.getElementById('f' + i);
+    by[q.co] = by[q.co] || [0, 0]; by[q.co][1]++; if (ok) { score += 10; by[q.co][0]++; }
+    p.className = ok ? 'ok' : 'bad'; p.textContent = (ok ? 'Correct. ' : `Answer: ${q.o[q.a]}. `) + q.why;
+  });
+  const level = score >= 110 ? 'IoT Architect' : score >= 80 ? 'Network Builder' : score >= 40 ? 'Sensor Scout' : 'Explorer';
+  out.hidden = false; out.textContent = `Score ${score} / 120. Level: ${level}. ` + Object.keys(by).map(k => `${k}: ${by[k][0]}/${by[k][1]}`).join(' · ');
+  out.scrollIntoView({ block: 'center' });
+};
+document.getElementById('again').onclick = () => { build(); scrollTo(0, 0); };
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+:root{--ink:#17302b;--muted:#51665f;--bg:#f7f9f6;--card:#fff;--line:#d5dfd9;--accent:#0b6b57;--warm:#a8470f}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 "Noto Sans","Noto Sans Tamil","Nirmala UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+header{background:var(--ink);color:#fff;padding:2.2rem 1.2rem}
+header>div,main,footer>div,nav>div{max-width:940px;margin:auto}
+header h1{margin:.2rem 0;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2}
+header p{margin:.2rem 0;color:#d2e2dc}
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav>div{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;padding:.7rem 1.2rem}
+main{padding:1.2rem}
+section{margin:2rem 0}
+h2{font-size:1.45rem;line-height:1.3;margin:0 0 .6rem}
+h3{font-size:1.1rem;margin:1.2rem 0 .3rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:#e6efea}
+.note{border:1px solid var(--line);background:#fff8ee;padding:.7rem 1rem;border-radius:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}
+button{font:inherit;padding:.5rem 1rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;cursor:pointer}
+button.alt{background:var(--card);color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:8px;margin:0 0 1rem;padding:1rem}
+legend{font-weight:600;padding:0 .4rem}
+label{display:block;padding:.2rem 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+input[type=range],select{width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+.stats b{display:block;font-size:1.5rem}
+canvas{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.ok{color:#176b2c}.bad{color:#a02318}
+footer{border-top:1px solid var(--line);padding:1.2rem;color:var(--muted)}
